@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Results - Price Comparison Scraper{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="breadcrumb">
+        <a href="/">← Back to Search</a>
+    </section>
+
+    <section class="results-header">
+        <h2>Price Comparison Results</h2>
+        <div class="sort-controls">
+            <label for="sort-by">Sort by:</label>
+            <select id="sort-by">
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Rating</option>
+                <option value="discount">Discount %</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="source-product" class="source-product-card">
+        <!-- Source product details -->
+    </section>
+
+    <section id="comparison-section">
+        <h3>Similar Products on Other Sites</h3>
+        <div id="comparison-grid" class="comparison-grid">
+            <!-- Product comparison cards -->
+        </div>
+    </section>
+
+    <section id="no-results" style="display: none;">
+        <div class="no-results-message">
+            <p>No similar products found on other sites.</p>
+            <a href="/" class="btn">Try Another Search</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
