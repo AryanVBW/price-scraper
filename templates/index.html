@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <section class="hero">
+        <h2>Find the Best Deals Across Multiple E-commerce Sites</h2>
+        <p>Paste a product URL and we'll compare prices across Amazon, Flipkart, Snapdeal, and Croma</p>
+    </section>
+
+    <section class="search-section">
+        <div class="search-container">
+            <form id="search-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="product-url" 
+                        name="url" 
+                        placeholder="Paste product URL here (e.g., https://www.amazon.in/product/...)"
+                        required
+                    >
+                    <button type="submit" id="search-btn">
+                        <span class="btn-text">Compare Prices</span>
+                        <span class="spinner" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </form>
+            
+            <div class="supported-sites">
+                <p>Supported sites:</p>
+                <div class="site-badges">
+                    <span class="badge">Amazon India</span>
+                    <span class="badge">Flipkart</span>
+                    <span class="badge">Snapdeal</span>
+                    <span class="badge">Croma</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="results-section" style="display: none;">
+        <h3>Comparison Results</h3>
+        
+        <div id="source-product" class="source-product-card">
+            <!-- Source product will be displayed here -->
+        </div>
+
+        <div id="comparison-grid" class="comparison-grid">
+            <!-- Comparison results will be displayed here -->
+        </div>
+    </section>
+
+    <section id="error-section" class="error-section" style="display: none;">
+        <div class="error-message">
+            <span class="error-icon">⚠️</span>
+            <p id="error-text"></p>
+        </div>
+    </section>
+
+    <section id="about" class="features">
+        <h3>How It Works</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔗</div>
+                <h4>Paste URL</h4>
+                <p>Copy and paste a product URL from any supported e-commerce site</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h4>Auto Search</h4>
+                <p>We automatically search for the same product on other sites</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h4>Compare Prices</h4>
+                <p>View all prices side-by-side and find the best deal</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h4>See Ratings</h4>
+                <p>Check ratings and reviews to make informed decisions</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
