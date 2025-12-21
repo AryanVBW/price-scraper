@@ -163,7 +163,13 @@ def search_products():
         if not query:
             return jsonify({'error': 'Search query is required'}), 400
         
-        max_results = int(request.args.get('max_results', 5))
+        # Validate max_results parameter
+        try:
+            max_results = int(request.args.get('max_results', 5))
+            if max_results < 1 or max_results > 20:
+                return jsonify({'error': 'max_results must be between 1 and 20'}), 400
+        except (ValueError, TypeError):
+            return jsonify({'error': 'max_results must be a valid integer'}), 400
         
         # Search products
         results = scraper_manager.search_by_name(query, max_results_per_site=max_results)

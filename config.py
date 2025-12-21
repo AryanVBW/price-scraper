@@ -1,12 +1,13 @@
 """Configuration settings for the price scraper application."""
 
 import os
+import secrets
 
 class Config:
     """Base configuration."""
     
     # Flask settings
-    SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-production'
+    SECRET_KEY = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
     DEBUG = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
     
     # Scraping settings
@@ -32,3 +33,6 @@ class Config:
     # Rate limiting
     RATE_LIMIT_ENABLED = True
     RATE_LIMIT_REQUESTS = 10  # requests per minute
+    
+    # Product matching
+    SIMILARITY_THRESHOLD = 0.3  # Threshold for product similarity matching (0-1)

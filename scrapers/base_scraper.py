@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 from typing import Dict, List, Optional
 import requests
 import time
+import re
 from bs4 import BeautifulSoup
 from config import Config
 
@@ -61,7 +62,6 @@ class BaseScraper(ABC):
             # Remove currency symbols and commas
             cleaned = price_text.replace('₹', '').replace(',', '').replace('Rs', '').strip()
             # Extract first number found
-            import re
             match = re.search(r'\d+\.?\d*', cleaned)
             if match:
                 return float(match.group())

@@ -7,6 +7,7 @@ from scrapers.snapdeal_scraper import SnapdealScraper
 from scrapers.croma_scraper import CromaScraper
 from utils.url_parser import URLParser
 from utils.product_matcher import ProductMatcher
+from config import Config
 
 
 class ScraperManager:
@@ -128,7 +129,7 @@ class ScraperManager:
                 if self.product_matcher.is_similar_product(
                     source_product['name'],
                     product['name'],
-                    threshold=0.3
+                    threshold=Config.SIMILARITY_THRESHOLD
                 ):
                     similar_products.append(product)
             

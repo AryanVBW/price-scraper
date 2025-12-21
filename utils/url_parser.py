@@ -33,8 +33,9 @@ class URLParser:
             if domain.startswith('www.'):
                 domain = domain[4:]
             
+            # Use exact match or endswith to prevent false positives
             for site_domain, site_name in URLParser.SITE_DOMAINS.items():
-                if site_domain in domain:
+                if domain == site_domain or domain.endswith('.' + site_domain):
                     return site_name
                     
             return None
